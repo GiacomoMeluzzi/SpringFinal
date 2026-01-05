@@ -1,0 +1,156 @@
+@charset "UTF-8";
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 14px;
+    color: #333;
+    background-color: #fff5f6;
+    margin: 0;
+    padding: 30px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background-color: #ffffff;
+    margin-bottom: 24px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(200, 150, 160, 0.2);
+}
+
+table thead {
+    background-color: #f9e8ea;
+}
+
+table th,
+table td {
+    border-bottom: 1px solid #f2d7da;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+table th {
+    font-weight: 600;
+    font-size: 13px;
+    color: #b25c6b;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+table tbody tr:hover {
+    background-color: #fef0f2;
+}
+
+form {
+    background-color: #ffffff;
+    padding: 20px 24px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 6px rgba(200, 150, 160, 0.2);
+}
+
+label {
+    display: inline-block;
+    width: 120px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #b25c6b;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+select {
+    border: 1px solid #f2d7da;
+    padding: 8px 10px;
+    width: 260px;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #d66a7a;
+    box-shadow: 0 0 0 2px rgba(214, 106, 122, 0.2);
+}
+
+button,
+input[type="submit"],
+input[type="button"] {
+    background-color: #d66a7a;
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.15s, transform 0.05s, box-shadow 0.05s;
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+    background-color: #c05162;
+}
+
+button:active,
+input[type="submit"]:active,
+input[type="button"]:active {
+    transform: translateY(1px);
+}
+
+.success {
+    color: #8b3e4f;
+    background-color: #fde8eb;
+    border: 1px solid #f5c0c8;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+.error {
+    color: #7a2c3b;
+    background-color: #fde8e8;
+    border: 1px solid #f5bfc4;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+    margin-top: 0;
+    color: #b25c6b;
+}
+
+a {
+    color: #d66a7a;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.logout-button {
+    position: fixed;
+    bottom: 20px; 
+    right: 20px;  
+}

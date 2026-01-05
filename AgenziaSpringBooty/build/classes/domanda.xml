@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="lepackage.mapper.DomandaMapper">
+	
+		<select id="selectall"
+		>select * from annuncio_domanda
+		</select>
+		
+		<select id="selectalljoin" resultMap="DomandaMap"
+		>select 
+			    d.id,
+			    d.data_domanda,
+			    d.domanda,
+			    d.risposta,
+			    d.annuncio_id,
+			    a.titolo as annuncio_titolo,
+			    d.utente_id,
+			    u.username as utente_username,
+			    d.richiedente_id,
+			    r.username as richiedente_username
+			from annuncio_domanda d
+			join utente u on d.utente_id = u.id
+			join utente r on d.richiedente_id = r.id
+			join annuncio a on d.annuncio_id = a.id;
+		</select>
+		
+		<select id="selectbyid" parameterType="Integer"
+		>select * from annuncio_domanda where id = #{id}
+		</select>
+		
+		<select id="selectbyutenteid" parameterType="Integer"
+		>select 
+			    d.id,
+			    d.data_domanda,
+			    d.domanda,
+			    d.risposta,
+			    d.annuncio_id,
+			    a.titolo as annuncio_titolo,
+			    d.utente_id,
+			    u.username as utente_username,
+			    d.richiedente_id,
+			    r.username as richiedente_username
+			from annuncio_domanda d
+			join utente u on d.utente_id = u.id
+			join utente r on d.richiedente_id = r.id
+			join annuncio a on d.annuncio_id = a.id
+			where d.utente_id = #{utente_id}
+		</select>
+		
+		<select id="selectbyrichiedenteid" parameterType="Integer" resultMap="DomandaMap"
+		>select 
+			    d.id,
+			    d.data_domanda,
+			    d.domanda,
+			    d.risposta,
+			    d.annuncio_id,
+			    a.titolo as annuncio_titolo,
+			    d.utente_id,
+			    u.username as utente_username,
+			    d.richiedente_id,
+			    r.username as richiedente_username
+			from annuncio_domanda d
+			join utente u on d.utente_id = u.id
+			join utente r on d.richiedente_id = r.id
+			join annuncio a on d.annuncio_id = a.id
+			where richiedente_id = #{richiedente_id}
+		</select>
+		
+		<insert id="insert" parameterType="Domanda" useGeneratedKeys="true" keyProperty="id">
+		    insert into annuncio_domanda 
+		        (data_domanda, domanda, risposta, annuncio_id, utente_id, richiedente_id)
+		    values
+		        (#{data_domanda}, #{domanda}, #{risposta}, #{annuncio_id}, #{utente_id}, #{richiedente_id})
+		</insert>
+		
+		<update id="update" parameterType="Domanda"
+		>update annuncio_domanda 
+			set
+			data_domanda = #{data_domanda},
+	        domanda = #{domanda},
+	        risposta = #{risposta},
+	        annuncio_id = #{annuncio_id},
+	        utente_id = #{utente_id},
+	        richiedente_id = #{richiedente_id}
+	   			where id = #{id}
+		</update>
+		
+		<delete id="delete" parameterType="Integer"
+		>delete from annuncio_domanda where id = #{id}
+		</delete>
+		
+		<!-- mappa -->
+		
+		<resultMap id="DomandaMap" type="Domanda">
+		    <id property="id" column="id"/>
+		    <result property="data_domanda" column="data_domanda"/>
+		    <result property="domanda" column="domanda"/>
+		    <result property="risposta" column="risposta"/>
+			    <association property="annuncio" javaType="Annuncio">
+			        <id property="id" column="annuncio_id"/>
+			        <result property="titolo" column="annuncio_titolo"/>
+			    </association>
+			    <association property="utente" javaType="Utente">
+			        <id property="id" column="utente_id"/>
+			        <result property="username" column="utente_username"/>
+			    </association>
+			    <association property="richiedente" javaType="Utente">
+			        <id property="id" column="richiedente_id"/>
+			        <result property="username" column="richiedente_username"/>
+			    </association>		    
+		</resultMap>
+		
+</mapper>

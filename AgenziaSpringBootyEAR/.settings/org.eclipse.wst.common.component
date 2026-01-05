@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
+    <wb-module deploy-name="AgenziaSpringBootyEAR">
+        <wb-resource deploy-path="/" source-path="/EarContent" tag="defaultRootSource"/>
+        <dependent-module archiveName="AgenziaSpringBooty.jar" deploy-path="/" handle="module:/resource/AgenziaSpringBooty/AgenziaSpringBooty">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="AgenziaSpringBootyShared.jar" deploy-path="/" handle="module:/resource/AgenziaSpringBootyShared/AgenziaSpringBootyShared">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+        <dependent-module archiveName="AgenziaSpringBootyWeb.war" deploy-path="/" handle="module:/resource/AgenziaSpringBootyWeb/AgenziaSpringBootyWeb">
+            <dependency-type>uses</dependency-type>
+        </dependent-module>
+    </wb-module>
+</project-modules>

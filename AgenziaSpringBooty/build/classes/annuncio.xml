@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="lepackage.mapper.AnnuncioMapper">
+	
+	<select id="selectall"
+	>select * from annuncio;
+	</select>
+
+	<select id="selectalljoin" resultMap="AnnuncioMap"
+	>select
+	    a.id,
+	    a.data_pubblicazione,
+	    c.id as citta_id,
+		c.nome as citta_nome,
+		u.id as utente_id,
+	    u.username as utente_username,
+	    t.id as tipologia_immobile_id,
+	    t.nome as tipologia_immobile_nome,
+	    s.id as tipologia_annuncio_id,
+	    s.nome as tipologia_annuncio_nome,
+	    a.titolo,
+	    a.descrizione,
+	    a.spese_aggiuntive,
+	    a.prezzo,
+	    a.zona,
+	    a.mq,
+	    a.numero_stanze,
+	    a.piano,
+	    a.esiste_ascensore,
+	    a.esiste_garage,
+	    a.esiste_posto_auto_assegnato,
+	    a.esiste_terrazzo,
+	    a.numero_visualizzazioni
+	from annuncio a
+		join
+		utente u on a.utente_id = u.id
+		join citta c on a.citta_id = c.id
+		join tipologia_immobile t on a.tipologia_immobile_id = t.id
+		join tipologia_annuncio s on a.tipologia_annuncio_id = s.id
+	</select>
+	
+	<select id="selectbyid"
+	>select * from annuncio where id = #{id}
+	</select>
+	
+	<insert id="newannuncio" parameterType="Annuncio" useGeneratedKeys="true" keyProperty="id">
+    insert into annuncio (
+        data_pubblicazione,
+        citta_id,
+        utente_id,
+        tipologia_immobile_id,
+        tipologia_annuncio_id,
+        titolo,
+        descrizione,
+        spese_aggiuntive,
+        prezzo,
+        zona,
+        mq,
+        numero_stanze,
+        piano,
+        esiste_ascensore,
+        esiste_garage,
+        esiste_posto_auto_assegnato,
+        esiste_terrazzo,
+        numero_visualizzazioni
+    )
+    values (
+        #{data_pubblicazione},
+        #{citta_id},
+        #{utente_id},
+        #{tipologia_immobile_id},
+        #{tipologia_annuncio_id},
+        #{titolo},
+        #{descrizione},
+        #{spese_aggiuntive},
+        #{prezzo},
+        #{zona},
+        #{mq},
+        #{numero_stanze},
+        #{piano},
+        #{esiste_ascensore},
+        #{esiste_garage},
+        #{esiste_posto_auto_assegnato},
+        #{esiste_terrazzo},
+       	0)
+</insert>
+	
+	<update id="updateannuncio" parameterType="Annuncio">
+    update annuncio
+    set
+        data_pubblicazione = #{data_pubblicazione},
+        citta_id = #{citta_id},
+        utente_id = #{utente_id},
+        tipologia_immobile_id = #{tipologia_immobile_id},
+        tipologia_annuncio_id = #{tipologia_annuncio_id},
+        descrizione = #{descrizione},
+        spese_aggiuntive = #{spese_aggiuntive},
+        prezzo = #{prezzo},
+        zona = #{zona},
+        mq = #{mq},
+        numero_stanze = #{numero_stanze},
+        piano = #{piano},
+        esiste_ascensore = #{esiste_ascensore},
+        esiste_garage = #{esiste_garage},
+        esiste_posto_auto_assegnato = #{esiste_posto_auto_assegnato},
+        esiste_terrazzo = #{esiste_terrazzo},
+        numero_visualizzazioni = #{numero_visualizzazioni}
+    where id = #{id}
+	</update>	
+	
+	<delete id="delete"
+	>delete from annuncio where id = #{id};
+	</delete>
+	
+	<!-- per tavola città -->
+	<select id="selectallcitta"
+	>select * from citta
+	</select>
+	
+	<!-- per tavola annuncio -->
+	<select id="selectalltipoimmobile"
+	>select * from tipologia_immobile
+	</select>
+	
+		
+	<!-- query per filtrare -->	
+	<select id="selectbyfilter" parameterType="FiltroAnnuncio" resultMap="AnnuncioMap"
+		>select
+	        a.*,
+	        c.id   as citta_id,
+	        c.nome as citta_nome,
+	        t.id   as tipologia_immobile_id,
+	        t.nome as tipologia_immobile_nome,
+	        s.id as tipologia_annuncio_id,
+	        s.nome as tipologia_annuncio_nome
+	    from annuncio a
+	    join citta c on a.citta_id = c.id
+	    join tipologia_immobile t on a.tipologia_immobile_id = t.id
+	    join tipologia_annuncio s on a.tipologia_annuncio_id = s.id
+	
+	    <where>
+	        <if test="tipologia_annuncio_id != null">
+	            and a.tipologia_annuncio_id = #{tipologia_annuncio_id}
+	        </if>
+	
+	        <if test="tipologia_immobile_id != null">
+	            and a.tipologia_immobile_id = #{tipologia_immobile_id}
+	        </if>
+	
+	        <if test="prezzo_min != null">
+	            and a.prezzo <![CDATA[>=]]> #{prezzo_min}
+	        </if>
+	
+	        <if test="prezzo_max != null">
+	            and a.prezzo <![CDATA[<=]]> #{prezzo_max}
+	        </if>
+	
+	        <if test="mq_min != null">
+	            and a.mq <![CDATA[>=]]> #{mq_min}
+	        </if>
+	
+	        <if test="stanze_min != null">
+	            and a.numero_stanze <![CDATA[>=]]> #{stanze_min}
+	        </if>
+	
+	        <if test="citta_id != null">
+	            and a.citta_id = #{citta_id}
+	        </if>
+	
+	        <if test="ascensore != null">
+	            and a.esiste_ascensore = #{ascensore}
+	        </if>
+	
+	        <if test="garage != null">
+	            and a.esiste_garage = #{garage}
+	        </if>
+	
+	        <if test="terrazzo != null">
+	            and a.esiste_terrazzo = #{terrazzo}
+	        </if>
+	
+	        <if test="posto_auto != null">
+	            and a.esiste_posto_auto_assegnato = #{posto_auto}
+	        </if>
+	
+	        <if test="zona != null">
+	            and a.zona = #{zona}
+	        </if>
+	
+	        <if test="no_spese == true">
+	            and (a.spese_aggiuntive is null or a.spese_aggiuntive = "")
+	        </if>
+	
+	        <if test="titolo != null and titolo != ''">
+	            and a.titolo like concat('%', #{titolo}, '%')
+	        </if>
+	    </where>
+	
+	    <choose>
+	        <when test="order == 'asc'">
+	            order by a.data_pubblicazione asc
+	        </when>
+	        <otherwise>
+	            order by a.data_pubblicazione desc
+	        </otherwise>
+	    </choose>
+	
+	</select>
+	
+	<!-- mappe -->
+	
+	<resultMap id="AnnuncioMap" type="Annuncio">
+		    <id property="id" column="id"/>
+		    <result property="data_pubblicazione" column="data_pubblicazione"/>
+		    <result property="titolo" column="titolo"/>
+		    <result property="descrizione" column="descrizione"/>
+		    <result property="spese_aggiuntive" column="spese_aggiuntive"/>
+		    <result property="prezzo" column="prezzo"/>
+		    <result property="zona" column="zona"/>
+		    <result property="mq" column="mq"/>
+		    <result property="numero_stanze" column="numero_stanze"/>
+		    <result property="piano" column="piano"/>
+		    <result property="esiste_ascensore" column="esiste_ascensore"/>
+		    <result property="esiste_garage" column="esiste_garage"/>
+		    <result property="esiste_posto_auto_assegnato" column="esiste_posto_auto_assegnato"/>
+		    <result property="esiste_terrazzo" column="esiste_terrazzo"/>
+		    <result property="numero_visualizzazioni" column="numero_visualizzazioni"/>
+		<association property="citta" javaType="Citta">
+		        <id property="id" column="citta_id"/>
+		        <result property="nome" column="citta_nome"/>
+		</association>
+		<association property="tipologia_immobile" javaType="TipologiaImmobile">
+		        <id property="id" column="tipologia_immobile_id"/>
+		        <result property="nome" column="tipologia_immobile_nome"/>
+		</association>
+		<association property="tipologia_annuncio" javaType="TipologiaAnnuncio">
+		        <id property="id" column="tipologia_annuncio_id"/>
+		        <result property="nome" column="tipologia_annuncio_nome"/>
+		</association>
+		<association property="utente" javaType="Utente">
+		        <id property="id" column="utente_id"/>
+		        <result property="username" column="utente_username"/>
+		</association>
+	</resultMap>
+	
+</mapper>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:jpa="http://www.springframework.org/schema/data/jpa"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd
+        http://www.springframework.org/schema/data/jpa
+        http://www.springframework.org/schema/data/jpa/spring-jpa.xsd http://www.springframework.org/schema/mvc https://www.springframework.org/schema/mvc/spring-mvc.xsd">
+
+    <context:annotation-config/>
+    <context:component-scan base-package="lepackage.controller"/>
+<!--     <jpa:repositories base-package="it.exolab.exoaccademybe.repo"/> -->
+	<mvc:annotation-driven/>
+	
+	<mvc:resources mapping="/css/**" location="/css/" />
+
+	<context:component-scan base-package="lepackage"/>
+	
+<!--     <bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor"/> -->
+
+    <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+        <property name="prefix" value="/WEB-INF/views/" />
+        <property name="suffix" value=".jsp" />
+    </bean>	
+    
+    <bean id="utenteEJB" class="org.springframework.jndi.JndiObjectFactoryBean">
+	    <property name="jndiName" value="java:global/AgenziaSpringBootyEAR/AgenziaSpringBooty/UtenteEJB!lepackage.ejb.UtenteEJBLocal"/>
+	    <property name="lookupOnStartup" value="true"/>
+	    <property name="cache" value="true"/>
+	</bean>    
+	
+	<bean id="annuncioEJB" class="org.springframework.jndi.JndiObjectFactoryBean">
+	    <property name="jndiName" value="java:global/AgenziaSpringBootyEAR/AgenziaSpringBooty/AnnuncioEJB!lepackage.ejb.AnnuncioEJB"/>
+	    <property name="lookupOnStartup" value="true"/>
+	    <property name="cache" value="true"/>
+	</bean>  
+	
+	<bean id="domandaEJB" class="org.springframework.jndi.JndiObjectFactoryBean">
+	    <property name="jndiName" value="java:global/AgenziaSpringBootyEAR/AgenziaSpringBooty/DomandaEJB!lepackage.ejb.DomandaEJB"/>
+	    <property name="lookupOnStartup" value="true"/>
+	    <property name="cache" value="true"/>
+	</bean>  
+	
+	<bean id="filtroannunciobean" class="org.springframework.jndi.JndiObjectFactoryBean">
+	    <property name="jndiName" value="java:global/AgenziaSpringBootyEAR/AgenziaSpringBooty/FiltroAnnuncioBean!lepackage.ejb.FiltroAnnuncioBeanLocal"/>
+	    <property name="lookupOnStartup" value="true"/>
+	    <property name="cache" value="true"/>
+	</bean>  
+	
+</beans>

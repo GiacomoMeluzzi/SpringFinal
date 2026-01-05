@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><project-modules id="moduleCoreId" project-version="1.5.0">
+        
+    <wb-module deploy-name="AgenziaSpringBooty">
+                
+        <wb-resource deploy-path="/" source-path="/ejbModule" tag="defaultRootSource"/>
+        <wb-resource deploy-path="/" source-path="/resources"/>
+                
+        <dependent-module archiveName="AgenziaSpringBootyShared.jar" deploy-path="/" handle="module:/resource/AgenziaSpringBootyShared/AgenziaSpringBootyShared">
+                        
+            <dependency-type>uses</dependency-type>
+                    
+        </dependent-module>
+                
+        <dependent-module archiveName="AgenziaSpringBootyWeb.war" deploy-path="/" handle="module:/resource/AgenziaSpringBootyWeb/AgenziaSpringBootyWeb">
+                        
+            <dependency-type>uses</dependency-type>
+                    
+        </dependent-module>
+                
+        <property name="java-output-path" value="/AgenziaSpringBooty/build/classes"/>
+                
+        <property name="ClientProject" value="AgenziaSpringBootyShared"/>
+                
+        <property name="ClientJARURI" value="AgenziaSpringBootyShared.jar"/>
+            
+    </wb-module>
+    
+</project-modules>
